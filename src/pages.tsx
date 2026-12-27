@@ -11,7 +11,7 @@ import {
   Plus, Search, ShieldCheck, Trash2, TrendingUp,
 } from 'lucide-react'
 import { Link, Navigate, useLocation, useNavigate, useParams } from 'react-router-dom'
-import { api, normalizeLinks, normalizeUrl, convertBackendLinks } from './api'
+import { api, normalizeUrl, convertBackendLinks } from './api'
 import { useAuth, useTheme, useToast } from './contexts'
 import type { LinkInput, ShortLink } from './types'
 import {

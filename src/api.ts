@@ -75,7 +75,7 @@ export const api = {
  deleteAccount: (currentPassword: string, csrf?: string) =>
   request<void>('/users/me', { method: 'DELETE', headers: csrfHeaders(csrf), body: JSON.stringify({ currentPassword }) }),
 
-publicShorten: (input: Pick<LinkInput, 'originalUrl'>, csrf?: string) =>
+publicShorten: (input: Pick<LinkInput, 'originalUrl'>, _csrf?: string) =>
   request<ShortLink>('/api/urls/shorten', {
     method: 'POST',
     body: JSON.stringify({ originalUrl: input.originalUrl }),
@@ -129,7 +129,7 @@ deleteLink: (id: string, csrf?: string) =>
     if (to) params.set('to', to)
     return request<AnalyticsOverview>(`/analytics/overview?${params.toString()}`)
   },
-  linkAnalytics: (id: string, range = '30d') =>
+  linkAnalytics: (id: string, _range = '30d') =>
    request<AnalyticsOverview>(`/api/urls/id/${encodeURIComponent(id)}`),
   publicStats: () => request<PublicStats>('/stats/public'),
 }
