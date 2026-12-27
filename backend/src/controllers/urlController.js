@@ -112,7 +112,7 @@ if (customAlias && customAlias.trim()) {
     return res.status(201).json({
       id: newUrl._id.toString(),
       originalUrl: newUrl.originalUrl,
-      shortUrl: `http://localhost:5000/api/urls/${shortCode}`,
+      shortUrl: `https://shortify-backend-va7c.onrender.com/api/urls/${shortCode}`,
       alias: shortCode,
       status: "active",
       clicks: newUrl.clicks,
@@ -169,7 +169,7 @@ const getUrlById = async (req, res) => {
     return res.status(200).json({
       id: url._id.toString(),
       originalUrl: url.originalUrl,
-      shortUrl: `http://localhost:5000/api/urls/${url.shortCode}`,
+      shortUrl: `https://shortify-backend-va7c.onrender.com/api/urls/${url.shortCode}`,
       alias: url.shortCode,
       title: url.title,
       expiresAt: url.expiresAt,
@@ -235,7 +235,7 @@ const updateUrl = async (req, res) => {
     return res.status(200).json({
       id: url._id.toString(),
       originalUrl: url.originalUrl,
-      shortUrl: `http://localhost:5000/api/urls/${url.shortCode}`,
+      shortUrl: `https://shortify-backend-va7c.onrender.com/api/urls/${url.shortCode}`,
       alias: url.shortCode,
       title: url.title,
       expiresAt: url.expiresAt,
